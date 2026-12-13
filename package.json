@@ -1,0 +1,19 @@
+{
+  "name": "phishscope",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Paste a suspicious email and see why it is (or is not) phishing: SPF/DKIM/DMARC, lookalike domains, deceptive links and risky attachments. Runs in your browser.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

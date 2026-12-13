@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PhishScope — is this email phishing?</title>
+    <meta name="description" content="Paste a suspicious email and see why it is (or is not) phishing: SPF/DKIM/DMARC, lookalike domains, deceptive links and risky attachments. Runs entirely in your browser." />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="17" r="4.2" fill="var(--bg)" stroke="var(--accent)" stroke-width="2"/><path d="M21 20l2 2" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/></svg>
+        PhishScope
+      </div>
+      <span class="private">🔒 Runs in your browser. Emails are never uploaded.</span>
+    </header>
+    <main>
+      <section class="intro">
+        <h1>Is this email phishing?</h1>
+        <p>Paste the <b>full original message</b>, headers included, or drop an <code>.eml</code> file. PhishScope checks the sender's authentication, look-alike domains, where links really go, risky attachments and pressure tactics, and explains every point.</p>
+      </section>
+      <section class="card input" id="drop">
+        <label for="raw" class="label">Raw email source</label>
+        <textarea id="raw" spellcheck="false" placeholder="Return-Path: …&#10;Received: …&#10;From: …&#10;Subject: …&#10;&#10;(Gmail: ⋮ → Show original · Outlook: File → Properties → Internet headers, or save as .eml)"></textarea>
+        <div class="actions">
+          <button id="analyze" class="primary">Analyze <kbd>Ctrl</kbd>+<kbd>Enter</kbd></button>
+          <label class="file">Open .eml<input id="file" type="file" accept=".eml,.txt,message/rfc822" hidden /></label>
+          <span class="samples">Try a sample:
+            <button id="sample-phish" class="link">phishing</button> ·
+            <button id="sample-tr" class="link">Turkish phishing</button> ·
+            <button id="sample-legit" class="link">legitimate</button>
+          </span>
+        </div>
+      </section>
+      <div id="results" hidden></div>
+    </main>
+    <footer>PhishScope is a teaching aid, not a guarantee: when in doubt, contact the sender through a channel you already trust. · <a href="https://github.com/ademmrewind/phishscope">Source on GitHub</a></footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
